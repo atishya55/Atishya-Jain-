@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Atishya Jain | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+
+/* INTRO */
+.intro{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:black;z-index:999;
+}
+.intro span{
+  font-size:4rem;font-weight:800;letter-spacing:4px;
+  color:#e50914;
+  animation:netflixText 3s ease forwards;
+}
+@keyframes netflixText{
+  0%{opacity:0;transform:scale(.4)}
+  30%{opacity:1;transform:scale(1.1)}
+  60%{letter-spacing:14px}
+  100%{transform:scale(1);letter-spacing:6px}
+}
+.hideIntro{
+  animation:introOut 1s ease forwards;
+}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+/* MAIN */
+.main{opacity:0}
+.showMain{animation:fadeIn 1s ease forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* SECTIONS */
+section{padding:80px 8%}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:3rem;font-weight:800;animation:slideUp .9s ease forwards}
+.hero p{margin-top:12px;color:#aaa;font-size:1.2rem;animation:slideUp 1.2s ease forwards}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+  background:#111;border-radius:18px;padding:24px;margin-bottom:24px;
+  border:1px solid #222;
+  animation:fadeUp 1s ease forwards;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* SKILLS */
+.skills{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px
+}
+.skill{
+  background:#111;border:1px solid #222;padding:16px;border-radius:14px;
+  transition:.4s;
+  animation:scaleIn .8s ease forwards;
+}
+@keyframes scaleIn{
+  from{opacity:0;transform:scale(.8)}
+  to{opacity:1;transform:scale(1)}
+}
+.skill:hover{
+  transform:translateY(-6px) scale(1.06);
+  box-shadow:0 0 30px rgba(229,9,20,.6)
+}
+
+/* LINKS */
+.links a{
+  display:block;
+  color:#e50914;
+  text-decoration:none;
+  margin-top:10px;
+  font-size:1.1rem;
+}
+.links a:hover{text-decoration:underline}
+
+/* CTA */
+.cta{
+  text-align:center;padding:100px 20px;
+  background:linear-gradient(135deg,#e50914,#b20710);
+}
+.cta h2{font-size:2.4rem;font-weight:800;animation:pulse 2s infinite}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+/* SOUND BUTTON */
+.soundBtn{
+  position:fixed;bottom:20px;right:20px;
+  background:#e50914;color:white;
+  border:none;border-radius:50%;
+  width:56px;height:56px;
+  font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<audio id="introSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-cinematic-impact-hit-1668.mp3" type="audio/mpeg">
+</audio>
+
+<div class="intro" id="intro">
+  <span>ATISHYA</span>
+</div>
+
+<button class="soundBtn" onclick="startIntro()">▶</button>
+
+<div class="main" id="main">
+
+<section class="hero">
+  <h1>Atishya Jain</h1>
+  <p>Digital Marketing | Marketing Automation | Email Deliverability Specialist</p>
+</section>
+
+<section>
+  <h2>Professional Summary</h2>
+  <div class="card">
+    Results-driven Digital Marketing professional with experience across email marketing, email deliverability, CRM
+    operations, SEO, social media strategy, and AI-powered content creation. Proven ability to drive engagement
+    through trend-based content, improve inbox placement, maintain clean CRM databases, and execute data-driven
+    marketing initiatives for global clients.
+  </div>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="card">
+    <strong>MarkeStac – Marketing Executive / HubSpot Executive | Mohali (Present)</strong><br><br>
+    • Execute assigned social media posting and trend-based content support across LinkedIn and Instagram<br>
+    • Create SEO-focused blogs, microblogs, and assist in monthly content calendar planning<br>
+    • Coordinate with designers for creatives used in social media and email campaigns<br>
+    • Perform keyword research and basic competitor analysis using SEMrush and Google Trends<br>
+    • Manage HubSpot CRM activities including contact management, segmentation, and reporting<br>
+    • Support email deliverability tasks such as list hygiene, authentication checks, and issue resolution
+  </div>
+
+  <div class="card">
+    <strong>Excelohunt – Junior Email Marketing Trainee | Chandigarh</strong><br><br>
+    • Increased email open rates by ~30% using segmentation and A/B subject line testing<br>
+    • Built and executed campaigns using Klaviyo and GetResponse<br>
+    • Performed email audits to improve deliverability, targeting, and campaign performance
+  </div>
+
+  <div class="card">
+    <strong>Ernst & Young (EY) – Marketing Intern | Panchkula</strong><br><br>
+    • Managed social media handles and marketing initiatives for MSME clients<br>
+    • Assisted with internal marketing documentation and operational support
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">Digital Marketing</div>
+    <div class="skill">Email Marketing</div>
+    <div class="skill">Email Deliverability</div>
+    <div class="skill">Social Media Management</div>
+    <div class="skill">SEO</div>
+    <div class="skill">Marketing Automation</div>
+    <div class="skill">GA4</div>
+    <div class="skill">SEMrush</div>
+    <div class="skill">HubSpot CRM</div>
+    <div class="skill">AI Content Creation</div>
+  </div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <div class="card links">
+    <a href="tel:+919888488779">📞 +91 98884 88779</a>
+    <a href="mailto:atishya55@gmail.com">📧 atishya55@gmail.com</a>
+    <a href="https://www.linkedin.com/in/atishyajain/" target="_blank">🔗 linkedin.com/in/atishyajain</a>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Let’s Build Growth Together 🚀</h2>
+</div>
+
+</div>
+
+<script>
+function startIntro(){
+  document.getElementById('introSound').play();
+  document.getElementById('intro').classList.add('hideIntro');
+  document.getElementById('main').classList.add('showMain');
+}
+</script>
+
+</body>
+</html>
